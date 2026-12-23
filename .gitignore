@@ -1,0 +1,8 @@
+/.local-backup/
+/build/
+/dist/
+.vs/
+out/
+**/obj/
+**/bin/
+__pycache__/

@@ -1,0 +1,7 @@
+cmake_minimum_required(VERSION 3.20)
+project(Consumer LANGUAGES CXX)
+find_package(ToolpathSolverEngine CONFIG REQUIRED COMPONENTS RoboticsSolver PluginManager)
+add_executable(DirectLink DirectLink/main.cpp)
+target_link_libraries(DirectLink PRIVATE Toolpath::RoboticsSolver)
+add_executable(PluginLoading PluginLoading/main.cpp)
+target_link_libraries(PluginLoading PRIVATE Toolpath::PluginManager)

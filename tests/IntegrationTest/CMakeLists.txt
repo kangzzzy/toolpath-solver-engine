@@ -1,0 +1,8 @@
+add_executable(IntegrationTest src/IntegrationTest.cpp)
+target_link_libraries(IntegrationTest PRIVATE PluginManager RoboticsSolver)
+get_property(modules GLOBAL PROPERTY TOOLPATH_MODULES)
+foreach(module IN LISTS modules)
+    add_dependencies(IntegrationTest ${module})
+    add_test(NAME load_${module} COMMAND IntegrationTest "$<TARGET_FILE:${module}>" ${module})
+endforeach()
+set_target_properties(IntegrationTest PROPERTIES FOLDER Tests)

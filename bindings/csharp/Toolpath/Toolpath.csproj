@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <PackageId>Toolpath.SDK</PackageId>
+    <Version>$([System.IO.File]::ReadAllText('$(MSBuildThisFileDirectory)../../../VERSION').Trim())</Version>
+    <SdkRoot>$(MSBuildThisFileDirectory)../../../dist</SdkRoot>
+  </PropertyGroup>
+  <ItemGroup>
+    <None Include="$(SdkRoot)/win-x64/bin/*.dll" Pack="true" PackagePath="runtimes/win-x64/native/" />
+    <None Include="$(SdkRoot)/linux-x64/lib/*.so" Pack="true" PackagePath="runtimes/linux-x64/native/" />
+  </ItemGroup>
+  <Target Name="CheckSdk" BeforeTargets="Pack" Condition="!Exists('$(SdkRoot)/win-x64/bin/PluginManager.dll') Or !Exists('$(SdkRoot)/linux-x64/lib/libPluginManager.so')">
+    <Error Text="Stage both native SDKs in dist before packing." />
+  </Target>
+</Project>
